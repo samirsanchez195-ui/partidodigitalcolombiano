@@ -98,7 +98,7 @@ const initialRows: BudgetRow[] = [
 
 export default function Home() {
   const [rows, setRows] = useState<BudgetRow[]>(initialRows);
-  const [orgName, setOrgName] = useState("CONSULTORÍA DIGITAL S.A.S.");
+  const [orgName, setOrgName] = useState("COMITÉ CENTRAL DEL PARTIDO");
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const [darkMode, setDarkMode] = useState(false);
 
@@ -162,21 +162,21 @@ export default function Home() {
 
   const handleReset = () => {
     setRows(initialRows);
-    setOrgName("CONSULTORÍA DIGITAL S.A.S.");
+    setOrgName("COMITÉ CENTRAL DEL PARTIDO");
     setLogoUrl(null);
   };
 
   // Determine if state equals initial state
   const isDefault =
     JSON.stringify(rows) === JSON.stringify(initialRows) &&
-    orgName === "CONSULTORÍA DIGITAL S.A.S." &&
+    orgName === "COMITÉ CENTRAL DEL PARTIDO" &&
     logoUrl === null;
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col justify-between selection:bg-primary/20">
         {/* Decorative ambient blobs for premium feel */}
-        <div className="absolute top-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none -z-10 no-print" />
-        <div className="absolute bottom-[10%] left-[-5%] w-[35vw] h-[35vw] rounded-full bg-blue-500/5 blur-[100px] pointer-events-none -z-10 no-print" />
+        <div className="absolute top-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-orange-500/5 blur-[120px] pointer-events-none -z-10 no-print" />
+        <div className="absolute bottom-[10%] left-[-5%] w-[35vw] h-[35vw] rounded-full bg-purple-500/5 blur-[100px] pointer-events-none -z-10 no-print" />
 
         <div className="w-full flex-1">
           {/* Header */}
@@ -194,10 +194,10 @@ export default function Home() {
             {/* Title Block */}
             <div className="space-y-1.5 border-b border-border/60 pb-4 print:hidden">
               <h1 className="text-xl sm:text-3xl font-black tracking-tight text-foreground leading-tight">
-                Dashboard Ejecutivo – Presupuesto Operativo Equipo de Marketing Digital
+                Dashboard Ejecutivo – Presupuesto Operativo de Campaña Política
               </h1>
               <p className="text-xs sm:text-sm text-muted-foreground font-medium">
-                Distribución estratégica de recursos para la operación y ejecución de campañas digitales
+                Distribución estratégica de recursos para la operación, comunicación y estrategia de la campaña
               </p>
             </div>
 

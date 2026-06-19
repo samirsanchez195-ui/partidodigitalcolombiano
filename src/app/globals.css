@@ -49,81 +49,81 @@
 }
 
 :root {
-  /* Premium Light Theme - Corporate Slate Blue & Cool White */
-  --background: oklch(0.985 0.005 240);
-  --foreground: oklch(0.18 0.025 240);
+  /* Premium Light Theme - Political Orange & Purple */
+  --background: oklch(0.985 0.005 300);
+  --foreground: oklch(0.18 0.025 300);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.025 240);
+  --card-foreground: oklch(0.18 0.025 300);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.025 240);
-  --primary: oklch(0.25 0.04 240); /* Deep Corporate Navy */
-  --primary-foreground: oklch(0.99 0.005 240);
-  --secondary: oklch(0.95 0.01 240);
-  --secondary-foreground: oklch(0.25 0.04 240);
-  --muted: oklch(0.95 0.01 240);
-  --muted-foreground: oklch(0.45 0.015 240);
-  --accent: oklch(0.95 0.01 240);
-  --accent-foreground: oklch(0.25 0.04 240);
+  --popover-foreground: oklch(0.18 0.025 300);
+  --primary: oklch(0.55 0.18 45); /* Vivid Political Orange */
+  --primary-foreground: oklch(0.99 0.005 45);
+  --secondary: oklch(0.95 0.01 300);
+  --secondary-foreground: oklch(0.55 0.18 45);
+  --muted: oklch(0.95 0.01 300);
+  --muted-foreground: oklch(0.45 0.015 300);
+  --accent: oklch(0.95 0.01 300);
+  --accent-foreground: oklch(0.55 0.18 45);
   --destructive: oklch(0.57 0.22 25);
-  --border: oklch(0.91 0.01 240);
-  --input: oklch(0.91 0.01 240);
-  --ring: oklch(0.55 0.1 240);
+  --border: oklch(0.91 0.01 300);
+  --input: oklch(0.91 0.01 300);
+  --ring: oklch(0.55 0.18 45);
   
-  /* Chart Colors */
-  --color-chart-1: oklch(0.48 0.15 240); /* Corporate Blue */
-  --color-chart-2: oklch(0.68 0.15 155); /* Emerald Green Accent */
-  --color-chart-3: oklch(0.58 0.15 200); /* Cyan */
-  --color-chart-4: oklch(0.78 0.12 85);  /* Soft Gold/Yellow */
-  --color-chart-5: oklch(0.48 0.15 310); /* Amethyst Purple */
+  /* Chart Colors (Orange & Purple focus) */
+  --color-chart-1: oklch(0.55 0.18 45); /* Orange */
+  --color-chart-2: oklch(0.48 0.15 310); /* Deep Purple */
+  --color-chart-3: oklch(0.70 0.14 55); /* Light Orange */
+  --color-chart-4: oklch(0.65 0.13 300); /* Soft Purple */
+  --color-chart-5: oklch(0.50 0.05 45); /* Neutral Warm Grey */
   
   --radius: 0.75rem;
   
-  --sidebar: oklch(0.99 0.005 240);
-  --sidebar-foreground: oklch(0.18 0.025 240);
-  --sidebar-primary: oklch(0.25 0.04 240);
-  --sidebar-primary-foreground: oklch(0.99 0.005 240);
-  --sidebar-accent: oklch(0.95 0.01 240);
-  --sidebar-accent-foreground: oklch(0.25 0.04 240);
-  --sidebar-border: oklch(0.91 0.01 240);
-  --sidebar-ring: oklch(0.55 0.1 240);
+  --sidebar: oklch(0.99 0.005 300);
+  --sidebar-foreground: oklch(0.18 0.025 300);
+  --sidebar-primary: oklch(0.55 0.18 45);
+  --sidebar-primary-foreground: oklch(0.99 0.005 45);
+  --sidebar-accent: oklch(0.95 0.01 300);
+  --sidebar-accent-foreground: oklch(0.55 0.18 45);
+  --sidebar-border: oklch(0.91 0.01 300);
+  --sidebar-ring: oklch(0.55 0.18 45);
 }
 
 .dark {
-  /* Premium Dark Theme - Looker Studio Dark / Deep Cyber Blue */
-  --background: oklch(0.11 0.015 240); /* Deep midnight base */
-  --foreground: oklch(0.93 0.01 240); /* High-contrast crisp white */
-  --card: oklch(0.14 0.02 240); /* Slightly lighter navy for cards */
-  --card-foreground: oklch(0.93 0.01 240);
-  --popover: oklch(0.14 0.02 240);
-  --popover-foreground: oklch(0.93 0.01 240);
-  --primary: oklch(0.62 0.14 240); /* Brilliant corporate blue */
-  --primary-foreground: oklch(0.11 0.015 240);
-  --secondary: oklch(0.18 0.025 240);
-  --secondary-foreground: oklch(0.93 0.01 240);
-  --muted: oklch(0.18 0.025 240);
-  --muted-foreground: oklch(0.65 0.015 240);
-  --accent: oklch(0.18 0.025 240);
-  --accent-foreground: oklch(0.93 0.01 240);
+  /* Premium Dark Theme - Political Purple Dark */
+  --background: oklch(0.11 0.015 300); /* Deep midnight purple */
+  --foreground: oklch(0.93 0.01 300); /* High-contrast crisp white */
+  --card: oklch(0.14 0.02 300); /* Slightly lighter purple for cards */
+  --card-foreground: oklch(0.93 0.01 300);
+  --popover: oklch(0.14 0.02 300);
+  --popover-foreground: oklch(0.93 0.01 300);
+  --primary: oklch(0.65 0.20 45); /* Bright Political Orange */
+  --primary-foreground: oklch(0.11 0.015 300);
+  --secondary: oklch(0.18 0.025 300);
+  --secondary-foreground: oklch(0.93 0.01 300);
+  --muted: oklch(0.18 0.025 300);
+  --muted-foreground: oklch(0.65 0.015 300);
+  --accent: oklch(0.18 0.025 300);
+  --accent-foreground: oklch(0.93 0.01 300);
   --destructive: oklch(0.65 0.22 25);
-  --border: oklch(0.20 0.02 240);
-  --input: oklch(0.20 0.02 240);
-  --ring: oklch(0.62 0.14 240);
+  --border: oklch(0.20 0.02 300);
+  --input: oklch(0.20 0.02 300);
+  --ring: oklch(0.65 0.20 45);
   
   /* Dark Chart Colors */
-  --color-chart-1: oklch(0.65 0.15 240);
-  --color-chart-2: oklch(0.72 0.16 155);
-  --color-chart-3: oklch(0.68 0.14 200);
-  --color-chart-4: oklch(0.82 0.12 85);
-  --color-chart-5: oklch(0.65 0.15 310);
+  --color-chart-1: oklch(0.65 0.20 45);
+  --color-chart-2: oklch(0.65 0.15 310);
+  --color-chart-3: oklch(0.75 0.15 55);
+  --color-chart-4: oklch(0.75 0.13 300);
+  --color-chart-5: oklch(0.60 0.05 45);
   
-  --sidebar: oklch(0.14 0.02 240);
-  --sidebar-foreground: oklch(0.93 0.01 240);
-  --sidebar-primary: oklch(0.62 0.14 240);
-  --sidebar-primary-foreground: oklch(0.11 0.015 240);
-  --sidebar-accent: oklch(0.18 0.025 240);
-  --sidebar-accent-foreground: oklch(0.93 0.01 240);
-  --sidebar-border: oklch(0.20 0.02 240);
-  --sidebar-ring: oklch(0.62 0.14 240);
+  --sidebar: oklch(0.14 0.02 300);
+  --sidebar-foreground: oklch(0.93 0.01 300);
+  --sidebar-primary: oklch(0.65 0.20 45);
+  --sidebar-primary-foreground: oklch(0.11 0.015 300);
+  --sidebar-accent: oklch(0.18 0.025 300);
+  --sidebar-accent-foreground: oklch(0.93 0.01 300);
+  --sidebar-border: oklch(0.20 0.02 300);
+  --sidebar-ring: oklch(0.65 0.20 45);
 }
 
 @layer base {
@@ -194,10 +194,10 @@
   /* Force light theme elements for printing */
   .dark {
     --background: oklch(1 0 0);
-    --foreground: oklch(0.18 0.025 240);
+    --foreground: oklch(0.18 0.025 300);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.18 0.025 240);
-    --border: oklch(0.91 0.01 240);
+    --card-foreground: oklch(0.18 0.025 300);
+    --border: oklch(0.91 0.01 300);
   }
 
   /* Hide interactives */

@@ -33,11 +33,11 @@ export default function ExecutiveSummary({
       return (
         <span>
           El presupuesto operativo de <strong>$40.000.000 COP</strong> se distribuye de forma equitativa entre
-          los siete profesionales que conforman el equipo de marketing digital. Cada integrante recibe una asignación
+          los siete profesionales que conforman el equipo de estrategia y comunicación política. Cada integrante recibe una asignación
           de <strong>$5.714.286 COP</strong> (promedio general), garantizando una estructura balanceada para la
           producción de contenido, gestión de comunidades, comunicación estratégica, publicidad digital y dirección de
           redes sociales. Esta distribución fortalece la eficiencia operativa y la ejecución de acciones orientadas al
-          posicionamiento de marca, generación de leads y crecimiento digital.
+          posicionamiento del partido, persuasión electoral y movilización de bases.
         </span>
       );
     }
@@ -45,12 +45,11 @@ export default function ExecutiveSummary({
     return (
       <span>
         El presupuesto operativo de <strong>{formatCOP(totalBudget)} COP</strong> se distribuye de forma dinámica entre
-        los <strong>{totalProfessionals} profesionales</strong> que conforman el equipo de marketing digital, asignando
+        los <strong>{totalProfessionals} profesionales</strong> que conforman el equipo de campaña, asignando
         un valor promedio de <strong>{formatCOP(avgValuePerProfessional)} COP</strong> por especialista y un total de{" "}
         <strong>{formatCOP(operationalBudget)} COP</strong> para el sostenimiento técnico y herramientas operativas.
         Esta distribución flexible se ajusta a las demandas operacionales del proyecto, optimizando la asignación de
-        capital para maximizar el posicionamiento de marca, la conversión de pauta digital y la eficiencia global en la
-        ejecución estratégica.
+        capital para maximizar el posicionamiento político, la persuasión de votantes y el alcance del mensaje estratégico.
       </span>
     );
   };
@@ -92,19 +91,19 @@ export default function ExecutiveSummary({
                 <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
                   Elaborado por:
                 </span>
-                <p className="font-bold text-foreground">Consultoría BI & Marketing Digital Senior</p>
-                <p className="text-muted-foreground">Estructura Operativa y Control de Gestión</p>
+                <p className="font-bold text-foreground">Comité de Estrategia y Finanzas</p>
+                <p className="text-muted-foreground">Estructura Operativa y Control de Campaña</p>
               </div>
 
               <div className="space-y-0.5 self-end sm:self-center text-left sm:text-right">
                 <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
                   Clasificación del Documento:
                 </span>
-                <p className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 justify-end">
+                <p className="font-bold text-orange-600 dark:text-orange-400 flex items-center gap-1.5 justify-end">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Listo para Presentar (Aprobado)
                 </p>
-                <p className="text-muted-foreground text-[10px]">Confidencial Corporativo</p>
+                <p className="text-muted-foreground text-[10px]">Uso Interno de Campaña</p>
               </div>
             </div>
           </div>

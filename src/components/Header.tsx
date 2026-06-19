@@ -74,7 +74,7 @@ export default function Header({
         <div className="flex flex-col flex-1">
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground print:text-slate-500">
-              Informe de Consultoría
+              Informe de Campaña
             </span>
             <Dialog>
               <DialogTrigger className="text-muted-foreground hover:text-primary transition-colors no-print">
@@ -134,7 +134,7 @@ export default function Header({
           DASHBOARD EJECUTIVO: PRESUPUESTO OPERATIVO
         </h1>
         <p className="text-xs text-slate-500 font-medium">
-          Distribución de recursos para la operación y ejecución de campañas digitales
+          Distribución de recursos para la operación, comunicación y estrategia de campaña
         </p>
       </div>
 
@@ -163,7 +163,7 @@ export default function Header({
 
         <Button
           onClick={triggerPrint}
-          className="h-9 bg-emerald-600 hover:bg-emerald-700 text-white font-medium shadow-sm hover:shadow"
+          className="h-9 bg-orange-600 hover:bg-orange-700 text-white font-medium shadow-sm hover:shadow"
         >
           <Printer className="w-4 h-4 mr-2" />
           Imprimir / PDF
