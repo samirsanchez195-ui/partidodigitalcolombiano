@@ -140,9 +140,9 @@ export default function Home() {
   const getShortName = (cargo: string) => {
     if (cargo.includes("Diseñador")) return "Diseño";
     if (cargo.includes("Comunicador")) return "Comunicación";
-    if (cargo.includes("Trafficker")) return "Trafficker";
-    if (cargo.includes("Community")) return "Community";
-    if (cargo.includes("Social Media")) return "SMM";
+    if (cargo.includes("Trafficker")) return "Pauta Digital";
+    if (cargo.includes("Community")) return "Comunidad";
+    if (cargo.includes("Social Media")) return "Estrategia";
     return "Operación";
   };
 

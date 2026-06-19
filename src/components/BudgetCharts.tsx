@@ -185,11 +185,11 @@ export default function BudgetCharts({ data, totalBudget }: BudgetChartsProps) {
                     className="w-3 h-3 rounded-sm flex-shrink-0"
                     style={{ backgroundColor: COLORS[idx % COLORS.length] }}
                   />
-                  <span className="font-medium text-foreground truncate max-w-[100px] xs:max-w-[140px] sm:max-w-[120px]" title={item.name}>
+                  <span className="font-medium text-foreground truncate max-w-[100px] xs:max-w-[140px] sm:max-w-[140px] md:max-w-[160px]" title={item.name} translate="no">
                     {item.name}
                   </span>
                 </div>
-                <span className="font-bold text-muted-foreground">
+                <span className="font-bold text-muted-foreground whitespace-nowrap ml-2">
                   {item.percentage.toFixed(1)}%
                 </span>
               </div>
