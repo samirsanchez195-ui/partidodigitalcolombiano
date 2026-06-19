@@ -168,9 +168,9 @@ export default function BudgetCharts({ data, totalBudget }: BudgetChartsProps) {
             </ResponsiveContainer>
             
             {/* Center metric inside donut */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none p-2 text-center" translate="no">
               <span className="text-[10px] uppercase font-bold text-muted-foreground">Total</span>
-              <span className="text-xs sm:text-sm font-black text-foreground">
+              <span className="text-xs sm:text-sm font-black text-foreground leading-tight">
                 ${(totalBudget / 1e6).toFixed(1)}M COP
               </span>
             </div>
