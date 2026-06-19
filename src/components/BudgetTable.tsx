@@ -62,7 +62,7 @@ export default function BudgetTable({
         <div>
           <h3 className="font-bold text-base text-foreground flex items-center gap-2">
             Distribución Presupuestaria Detallada
-            <span className="px-2 py-0.5 text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full no-print">
+            <span className="px-2 py-0.5 text-[10px] font-bold bg-orange-500/10 text-orange-600 dark:text-orange-400 rounded-full no-print">
               Valores Editables
             </span>
           </h3>
@@ -199,7 +199,7 @@ export default function BudgetTable({
               <TableCell className="text-right text-muted-foreground text-[10px] sm:text-xs font-semibold py-3 sm:py-4">
                 Presupuesto
               </TableCell>
-              <TableCell className="text-right text-sm sm:text-base text-emerald-600 dark:text-emerald-400 py-3 sm:py-4 pr-2 font-black">
+              <TableCell className="text-right text-sm sm:text-base text-orange-600 dark:text-orange-400 py-3 sm:py-4 pr-2 font-black">
                 {formatCOP(totalBudget)}
               </TableCell>
             </TableRow>

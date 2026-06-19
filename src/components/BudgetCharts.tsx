@@ -45,14 +45,14 @@ export default function BudgetCharts({ data, totalBudget }: BudgetChartsProps) {
     }).format(val);
   };
 
-  // Modern corporate color palette
+  // Political campaign color palette (Orange & Purple focus)
   const COLORS = [
-    "#1e3a8a", // Deep Blue
-    "#3b82f6", // Bright Blue
-    "#06b6d4", // Cyan
-    "#eab308", // Soft Yellow
-    "#8b5cf6", // Purple
-    "#10b981", // Emerald Green (Operations/Imprevistos)
+    "#f97316", // Orange 500
+    "#a855f7", // Purple 500
+    "#fb923c", // Orange 400
+    "#c084fc", // Purple 400
+    "#ea580c", // Orange 600
+    "#9333ea", // Purple 600
   ];
 
   if (!mounted) {
@@ -71,7 +71,7 @@ export default function BudgetCharts({ data, totalBudget }: BudgetChartsProps) {
       return (
         <div className="bg-popover border border-border p-3 rounded-lg shadow-lg text-xs font-medium">
           <p className="font-bold text-foreground mb-1">{data.name}</p>
-          <p className="text-emerald-500 dark:text-emerald-400">
+          <p className="text-orange-500 dark:text-orange-400">
             Inversión: <span className="font-bold">{formatCOP(data.value)}</span>
           </p>
           <p className="text-muted-foreground mt-0.5">
