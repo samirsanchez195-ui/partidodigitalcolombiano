@@ -154,8 +154,8 @@ export default function BudgetCharts({ data, totalBudget }: BudgetChartsProps) {
                   data={data}
                   cx="50%"
                   cy="50%"
-                  innerRadius="60%"
-                  outerRadius="80%"
+                  innerRadius="70%"
+                  outerRadius="90%"
                   paddingAngle={3}
                   dataKey="value"
                 >
@@ -170,7 +170,7 @@ export default function BudgetCharts({ data, totalBudget }: BudgetChartsProps) {
             {/* Center metric inside donut */}
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
               <span className="text-[10px] uppercase font-bold text-muted-foreground">Total</span>
-              <span className="text-sm font-black text-foreground">
+              <span className="text-xs sm:text-sm font-black text-foreground">
                 ${(totalBudget / 1e6).toFixed(1)}M COP
               </span>
             </div>
