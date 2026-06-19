@@ -154,8 +154,8 @@ export default function BudgetCharts({ data, totalBudget }: BudgetChartsProps) {
                   data={data}
                   cx="50%"
                   cy="50%"
-                  innerRadius={60}
-                  outerRadius={80}
+                  innerRadius="60%"
+                  outerRadius="80%"
                   paddingAngle={3}
                   dataKey="value"
                 >
