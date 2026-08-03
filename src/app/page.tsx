@@ -1,253 +1,205 @@
-"use client";
+import React from 'react';
+import { ShieldAlert, TrendingUp, Users, Target, CheckCircle2, XCircle, AlertCircle, MessageSquare, Zap, BarChart } from 'lucide-react';
+import styles from './diagnostic.module.css';
 
-import React, { useState, useEffect } from "react";
-import Header from "@/components/Header";
-import KpiCards from "@/components/KpiCards";
-import BudgetTable, { BudgetRow } from "@/components/BudgetTable";
-import BudgetCharts from "@/components/BudgetCharts";
-import TeamStructure from "@/components/TeamStructure";
-import ExecutiveSummary from "@/components/ExecutiveSummary";
-import Footer from "@/components/Footer";
-
-const initialRows: BudgetRow[] = [
-  {
-    id: "1",
-    cargo: "Diseñador Gráfico",
-    cantidad: 2,
-    valorUnitario: 5000000,
-    total: 10000000,
-    isOperational: false,
-    responsabilidades: [
-      "Diseño de piezas para redes sociales.",
-      "Adaptación de campañas digitales.",
-      "Diseño de material publicitario impreso y digital.",
-      "Edición básica de video y motion graphics.",
-    ],
-  },
-  {
-    id: "2",
-    cargo: "Comunicador Social",
-    cantidad: 2,
-    valorUnitario: 4500000,
-    total: 9000000,
-    isOperational: false,
-    responsabilidades: [
-      "Redacción de contenido.",
-      "Cobertura de eventos.",
-      "Producción de notas de prensa.",
-      "Gestión de comunicaciones institucionales.",
-    ],
-  },
-  {
-    id: "3",
-    cargo: "Trafficker Digital",
-    cantidad: 1,
-    valorUnitario: 6000000,
-    total: 6000000,
-    isOperational: false,
-    responsabilidades: [
-      "Creación y optimización de campañas Meta Ads.",
-      "Segmentación de audiencias.",
-      "Seguimiento de conversiones.",
-      "Informes de rendimiento.",
-    ],
-  },
-  {
-    id: "4",
-    cargo: "Community Manager",
-    cantidad: 1,
-    valorUnitario: 5000000,
-    total: 5000000,
-    isOperational: false,
-    responsabilidades: [
-      "Gestión de comunidades digitales.",
-      "Atención de mensajes y comentarios.",
-      "Moderación de redes sociales.",
-      "Seguimiento de reputación digital.",
-    ],
-  },
-  {
-    id: "5",
-    cargo: "Social Media Manager",
-    cantidad: 1,
-    valorUnitario: 7000000,
-    total: 7000000,
-    isOperational: false,
-    responsabilidades: [
-      "Planeación estratégica.",
-      "Supervisión de campañas.",
-      "Definición de KPIs.",
-      "Presentación de informes ejecutivos.",
-    ],
-  },
-  {
-    id: "6",
-    cargo: "Gastos Operativos (Adobe, Canva, hosting)",
-    cantidad: 0,
-    valorUnitario: 0,
-    total: 3000000,
-    isOperational: true,
-    responsabilidades: [
-      "Licencias de diseño (Adobe Creative Cloud, Canva Pro).",
-      "Herramientas de automatización y programación de publicaciones.",
-      "Plataformas de análisis de datos y monitoreo digital.",
-      "Servidores, internet, almacenamiento en la nube e imprevistos.",
-    ],
-  },
-];
-
-export default function Home() {
-  const [rows, setRows] = useState<BudgetRow[]>(initialRows);
-  const [orgName, setOrgName] = useState("COMITÉ CENTRAL DEL PARTIDO");
-  const [logoUrl, setLogoUrl] = useState<string | null>(null);
-  const [darkMode, setDarkMode] = useState(false);
-
-  // Sync dark mode class with DOM
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [darkMode]);
-
-  // Compute metrics dynamically
-  const totalBudget = rows.reduce((acc, row) => acc + row.total, 0);
-  const totalProfessionals = rows.reduce(
-    (acc, row) => acc + (row.isOperational ? 0 : row.cantidad),
-    0
-  );
-
-  // Average calculation (only professional payroll, or overall divided by specialists)
-  const avgValuePerProfessional =
-    totalProfessionals > 0
-      ? rows
-          .filter((row) => !row.isOperational)
-          .reduce((acc, row) => acc + row.total, 0) / totalProfessionals
-      : 0;
-
-  const totalPayroll = rows
-    .filter((row) => !row.isOperational)
-    .reduce((acc, row) => acc + row.total, 0);
-  const totalOperations = rows
-    .filter((row) => row.isOperational)
-    .reduce((acc, row) => acc + row.total, 0);
-
-  const talentPercentage = totalBudget > 0 ? (totalPayroll / totalBudget) * 100 : 0;
-  const operationalPercentage = totalBudget > 0 ? (totalOperations / totalBudget) * 100 : 0;
-
-  // Prepare chart data format
-  const getShortName = (cargo: string) => {
-    if (cargo.includes("Diseñador")) return "Diseño";
-    if (cargo.includes("Comunicador")) return "Comunicación";
-    if (cargo.includes("Trafficker")) return "Pauta Digital";
-    if (cargo.includes("Community")) return "Comunidad";
-    if (cargo.includes("Social Media")) return "Estrategia";
-    return "Operación";
-  };
-
-  const chartData = rows.map((row) => {
-    return {
-      name: getShortName(row.cargo),
-      value: row.total,
-      percentage: totalBudget > 0 ? (row.total / totalBudget) * 100 : 0,
-    };
-  });
-
-  const handleRowChange = (id: string, updatedFields: Partial<BudgetRow>) => {
-    setRows((prevRows) =>
-      prevRows.map((row) => (row.id === id ? { ...row, ...updatedFields } : row))
-    );
-  };
-
-  const handleReset = () => {
-    setRows(initialRows);
-    setOrgName("COMITÉ CENTRAL DEL PARTIDO");
-    setLogoUrl(null);
-  };
-
-  // Determine if state equals initial state
-  const isDefault =
-    JSON.stringify(rows) === JSON.stringify(initialRows) &&
-    orgName === "COMITÉ CENTRAL DEL PARTIDO" &&
-    logoUrl === null;
-
+export default function DiagnosticDashboard() {
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col justify-between selection:bg-primary/20">
-        {/* Decorative ambient blobs for premium feel */}
-        <div className="absolute top-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-orange-500/5 blur-[120px] pointer-events-none -z-10 no-print" />
-        <div className="absolute bottom-[10%] left-[-5%] w-[35vw] h-[35vw] rounded-full bg-purple-500/5 blur-[100px] pointer-events-none -z-10 no-print" />
+    <div className={styles.dashboardContainer}>
+      <header className={styles.header}>
+        <h1 className={styles.title}>Diagnóstico Ejecutivo</h1>
+        <p className={styles.subtitle}>
+          Posicionamiento Digital del <span className={styles.highlight}>Partido Digital Colombiano</span>
+        </p>
+      </header>
 
-        <div className="w-full flex-1">
-          {/* Header */}
-          <Header
-            darkMode={darkMode}
-            setDarkMode={setDarkMode}
-            orgName={orgName}
-            setOrgName={setOrgName}
-            logoUrl={logoUrl}
-            setLogoUrl={setLogoUrl}
-            onReset={handleReset}
-          />
-
-          <main className="max-w-[1280px] mx-auto p-4 sm:p-6 space-y-6 print-container">
-            {/* Title Block */}
-            <div className="space-y-1.5 border-b border-border/60 pb-4 print:hidden">
-              <h1 className="text-xl sm:text-3xl font-black tracking-tight text-foreground leading-tight">
-                Dashboard Ejecutivo – Presupuesto Operativo de Campaña Política
-              </h1>
-              <p className="text-xs sm:text-sm text-muted-foreground font-medium">
-                Distribución estratégica de recursos para la operación, comunicación y estrategia de la campaña
-              </p>
-            </div>
-
-            {/* KPI Cards */}
-            <KpiCards
-              totalBudget={totalBudget}
-              totalProfessionals={totalProfessionals}
-              avgValuePerProfessional={avgValuePerProfessional}
-              talentPercentage={talentPercentage}
-              operationalPercentage={operationalPercentage}
-            />
-
-            {/* Core Data: Table and Visualizations */}
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 w-full print-grid">
-              {/* Left Side: Table */}
-              <div className="print-full-width">
-                <BudgetTable
-                  rows={rows}
-                  onRowChange={handleRowChange}
-                  totalBudget={totalBudget}
-                  totalProfessionals={totalProfessionals}
-                />
-              </div>
-
-              {/* Right Side: Charts */}
-              <div className="print-full-width">
-                <BudgetCharts data={chartData} totalBudget={totalBudget} />
-              </div>
-            </div>
-
-            {/* Roles Descriptions */}
-            <div className="print-full-width print-page-break">
-              <TeamStructure rows={rows} />
-            </div>
-
-            {/* McKinsey style Executive Summary */}
-            <div className="print-full-width">
-              <ExecutiveSummary
-                totalBudget={totalBudget}
-                totalProfessionals={totalProfessionals}
-                avgValuePerProfessional={avgValuePerProfessional}
-                operationalBudget={totalOperations}
-                isDefault={isDefault}
-              />
-            </div>
-          </main>
+      {/* Diagnóstico General */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>
+          <Target className="text-blue-600" /> Diagnóstico General
+        </h2>
+        <div className={styles.card}>
+          <p className={styles.cardText}>
+            El <strong>Partido Digital Colombiano</strong> presenta una propuesta diferenciadora, pero su contenido aún no logra consolidar una identidad digital contundente. Existe actividad en redes, pero no una narrativa consistente que transforme visibilidad en reconocimiento, comunidad y conversación.
+          </p>
         </div>
+      </section>
 
-        {/* Footer */}
-        <Footer />
-      </div>
+      {/* Problemáticas de posicionamiento */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>
+          <ShieldAlert className="text-red-600" /> Problemáticas de posicionamiento
+        </h2>
+        <div className={styles.grid3}>
+          <div className={styles.card}>
+            <h3 className={styles.cardTitle}>1. Propósito político no claro</h3>
+            <p className={styles.cardText}>La marca comunica tecnología, pero el ciudadano no comprende qué problemas concretos resuelve el partido.</p>
+            <div className={styles.alertBox}>
+              <strong>Impacto:</strong> Bajo recuerdo de marca, escasa diferenciación, baja intención de búsqueda.
+            </div>
+          </div>
+          
+          <div className={styles.card}>
+            <h3 className={styles.cardTitle}>2. Contenido poco emocional</h3>
+            <p className={styles.cardText}>Predominan publicaciones explicativas (IA, Tecnología, Gobierno Digital) y falta conexión con problemas reales (inseguridad, empleo, corrupción).</p>
+            <div className={styles.alertBox}>
+              <strong>Resultado:</strong> La audiencia consume pero no desarrolla afinidad.
+            </div>
+          </div>
+
+          <div className={styles.card}>
+            <h3 className={styles.cardTitle}>3. Sin narrativa permanente</h3>
+            <p className={styles.cardText}>Mensajes cambiantes. No existe un concepto repetitivo.</p>
+            <div className={styles.example}>
+              "No somos el partido del futuro. Somos el partido que quiere arreglar el presente."
+            </div>
+          </div>
+
+          <div className={styles.card}>
+            <h3 className={styles.cardTitle}>4. Baja humanización</h3>
+            <p className={styles.cardText}>Faltan historias, rostros, testimonios. Se comunica más la organización que las personas.</p>
+          </div>
+
+          <div className={styles.card}>
+            <h3 className={styles.cardTitle}>5. Poca viralización</h3>
+            <p className={styles.cardText}>Contenido institucional y gráfico, con poca presencia de videos cortos, debates y humor inteligente.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Principales consecuencias */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>
+          <AlertCircle className="text-orange-500" /> Principales consecuencias
+        </h2>
+        <div className={styles.grid3}>
+          <div className={styles.card} style={{ textAlign: 'center', padding: '2rem' }}>
+            <TrendingUp size={48} className="text-orange-500 mx-auto mb-4" />
+            <h3 className={styles.cardTitle} style={{ justifyContent: 'center' }}>Bajo Alcance y Crecimiento</h3>
+          </div>
+          <div className={styles.card} style={{ textAlign: 'center', padding: '2rem' }}>
+            <MessageSquare size={48} className="text-orange-500 mx-auto mb-4" />
+            <h3 className={styles.cardTitle} style={{ justifyContent: 'center' }}>Poca Conversación</h3>
+          </div>
+          <div className={styles.card} style={{ textAlign: 'center', padding: '2rem' }}>
+            <Zap size={48} className="text-orange-500 mx-auto mb-4" />
+            <h3 className={styles.cardTitle} style={{ justifyContent: 'center' }}>Baja Recordación de Marca</h3>
+          </div>
+        </div>
+      </section>
+
+      {/* Ejes de crecimiento */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>
+          <Zap className="text-yellow-500" /> Ejes de crecimiento
+        </h2>
+        <div className={styles.grid2}>
+          <div className={styles.card}>
+            <h3 className={styles.cardTitle}>1. Apropiarse de una conversación</h3>
+            <ul className={styles.list}>
+              <li className={styles.listItem}>Gobierno Digital</li>
+              <li className={styles.listItem}>IA para el ciudadano</li>
+              <li className={styles.listItem}>Transparencia mediante tecnología</li>
+            </ul>
+          </div>
+          
+          <div className={styles.card}>
+            <h3 className={styles.cardTitle}>2. Construir una narrativa permanente</h3>
+            <p className={styles.cardText}>Explicar beneficios, no tecnología.</p>
+            <div className={styles.example}>
+              "No queremos más trámites. Queremos que recuperes tiempo con tu familia."
+            </div>
+          </div>
+
+          <div className={styles.card}>
+            <h3 className={styles.cardTitle}>3. Humanizar el partido</h3>
+            <p className={styles.cardText}>Más rostros, menos logos. Incluir a candidatos, voluntarios, jóvenes, emprendedores.</p>
+          </div>
+
+          <div className={styles.card}>
+            <h3 className={styles.cardTitle}>4. Convertir datos en historias</h3>
+            <div className={styles.alertBox} style={{ background: 'rgba(239, 68, 68, 0.08)', color: '#991b1b', borderLeft: 'none', borderLeft: '4px solid #ef4444' }}>
+              <XCircle size={16} className="inline mr-2 text-red-600" /> "65% de los municipios no tienen transformación digital."
+            </div>
+            <div className={styles.successBox} style={{ background: 'rgba(34, 197, 94, 0.08)', color: '#166534', borderLeft: 'none', borderLeft: '4px solid #22c55e' }}>
+              <CheckCircle2 size={16} className="inline mr-2 text-green-600" /> "Si hoy un campesino tarda 3 días en un trámite, el problema no es internet; es el Estado."
+            </div>
+          </div>
+
+          <div className={styles.card}>
+            <h3 className={styles.cardTitle}>5. Aumentar contenido de autoridad</h3>
+            <p className={styles.cardText}>Análisis político, datos públicos, infografías, tendencias. Posicionar como referente técnico.</p>
+          </div>
+
+          <div className={styles.card}>
+            <h3 className={styles.cardTitle}>6. Diseñar para compartir</h3>
+            <ul className={styles.list}>
+              <li className={styles.listItem}>Reels 30-60 seg & Carruseles de datos</li>
+              <li className={styles.listItem}>Opiniones coyunturales</li>
+              <li className={styles.listItem}>Mitos vs Realidad</li>
+            </ul>
+          </div>
+          
+          <div className={styles.card}>
+            <h3 className={styles.cardTitle}>7. Generar conversación</h3>
+            <p className={styles.cardText}>Pasar de informar a preguntar:</p>
+            <ul className={styles.list}>
+              <li className={styles.listItem}>¿Qué trámite eliminarías hoy?</li>
+              <li className={styles.listItem}>¿Qué servicio debería ser 100% digital?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Prioridades estratégicas */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>
+          <BarChart className="text-green-600" /> Prioridades estratégicas (90 días)
+        </h2>
+        <div className={styles.tableContainer}>
+          <table className={styles.table}>
+            <thead>
+              <tr className={styles.tr}>
+                <th className={styles.th}>Prioridad</th>
+                <th className={styles.th}>Impacto esperado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className={styles.tr}>
+                <td className={styles.td}>Definir una narrativa única y repetible</td>
+                <td className={styles.tdImpact}>Mayor recordación de marca</td>
+              </tr>
+              <tr className={styles.tr}>
+                <td className={styles.td}>Humanizar el contenido con líderes y ciudadanos</td>
+                <td className={styles.tdImpact}>Incremento en confianza y cercanía</td>
+              </tr>
+              <tr className={styles.tr}>
+                <td className={styles.td}>Publicar contenido orientado a problemas cotidianos</td>
+                <td className={styles.tdImpact}>Mayor relevancia para el electorado</td>
+              </tr>
+              <tr className={styles.tr}>
+                <td className={styles.td}>Aumentar la producción de video corto y contenido opinativo</td>
+                <td className={styles.tdImpact}>Incremento del alcance orgánico y viralidad</td>
+              </tr>
+              <tr className={styles.tr}>
+                <td className={styles.td}>Construir una agenda temática (transformación digital, transparencia)</td>
+                <td className={styles.tdImpact}>Posicionamiento como autoridad</td>
+              </tr>
+              <tr className={styles.tr}>
+                <td className={styles.td}>Medir KPIs de compartidos, guardados, tiempo de visualización</td>
+                <td className={styles.tdImpact}>Optimización continua basada en datos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer className={styles.card} style={{ textAlign: 'center', marginTop: '4rem', background: 'rgba(241, 245, 249, 0.8)' }}>
+        <h3 className={styles.cardTitle} style={{ justifyContent: 'center' }}>Conclusión Estratégica</h3>
+        <p className={styles.cardText} style={{ maxWidth: '800px', margin: '0 auto', fontSize: '1.05rem', color: '#1e293b' }}>
+          El principal desafío no es la cantidad de contenido, sino su <strong>posicionamiento estratégico</strong>. 
+          Consolidar una narrativa clara, emocional y repetible, apoyada en historias, datos y formatos de alto alcance, aumentará la recordación de marca, la conversación digital y convertirá la audiencia en una comunidad política activa.
+        </p>
+      </footer>
+    </div>
   );
 }
